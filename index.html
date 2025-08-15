@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NOOR AURA - Premium Women's Fashion Collection</title>
+    <title>AURA FASHION - Premium Women's Kurta Collection</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
@@ -44,59 +44,13 @@
             transition: all 0.3s ease;
         }
 
-        .header-top {
-            background: var(--bg-light);
-            padding: 0.8rem 0;
-            font-size: 0.9rem;
-            color: var(--text-light);
-        }
-
-        .header-top .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 5%;
-        }
-
-        .header-top-content {
+        .nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
-        }
-
-        .header-info span {
-            margin-right: 2rem;
-        }
-
-        .header-info i {
-            margin-right: 0.5rem;
-            color: var(--primary-color);
-        }
-
-        .header-social a {
-            margin-left: 1rem;
-            color: var(--text-light);
-            transition: color 0.3s ease;
-        }
-
-        .header-social a:hover {
-            color: var(--primary-color);
-        }
-
-        .navbar {
-            background: var(--white);
-        }
-
-        .navbar .container {
+            padding: 1rem 5%;
             max-width: 1400px;
             margin: 0 auto;
-            padding: 0 5%;
-        }
-
-        .nav-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1rem 0;
         }
 
         .logo {
@@ -115,28 +69,26 @@
             transform: scale(1.05);
         }
 
-        .nav-menu {
+        .nav-links {
             display: flex;
             list-style: none;
             gap: 2.5rem;
         }
 
-        .nav-link {
+        .nav-links a {
             text-decoration: none;
             color: var(--text-dark);
             font-weight: 500;
             transition: all 0.3s ease;
             position: relative;
             padding: 0.5rem 0;
-            display: block;
         }
 
-        .nav-link:hover,
-        .nav-link.active {
+        .nav-links a:hover {
             color: var(--primary-color);
         }
 
-        .nav-link::after {
+        .nav-links a::after {
             content: '';
             position: absolute;
             bottom: 0;
@@ -147,8 +99,7 @@
             transition: width 0.3s ease;
         }
 
-        .nav-link:hover::after,
-        .nav-link.active::after {
+        .nav-links a:hover::after {
             width: 100%;
         }
 
@@ -158,12 +109,12 @@
             align-items: center;
         }
 
-        .search-container {
+        .search-box {
             position: relative;
             margin-right: 1rem;
         }
 
-        .search-input {
+        .search-box input {
             padding: 0.7rem 3rem 0.7rem 1rem;
             border: 2px solid #e0e0e0;
             border-radius: 25px;
@@ -173,12 +124,12 @@
             font-family: inherit;
         }
 
-        .search-input:focus {
+        .search-box input:focus {
             border-color: var(--primary-color);
             box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
         }
 
-        .search-container i {
+        .search-box i {
             position: absolute;
             right: 1rem;
             top: 50%;
@@ -186,110 +137,65 @@
             color: var(--text-light);
         }
 
-        .action-btn {
-            background: none;
+        .cart-btn, .admin-btn {
+            background: var(--primary-color);
+            color: white;
             border: none;
+            padding: 0.7rem 1.2rem;
+            border-radius: 25px;
             cursor: pointer;
             position: relative;
             transition: all 0.3s ease;
-            color: var(--text-dark);
-            font-size: 1.2rem;
-            padding: 0.5rem;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .action-btn:hover {
-            background: rgba(212, 175, 55, 0.1);
-            color: var(--primary-color);
-        }
-
-        .admin-btn {
-            background: var(--primary-color);
-            color: white;
-            padding: 0.7rem 1.2rem;
-            border-radius: 25px;
             font-weight: 500;
         }
 
-        .admin-btn:hover {
+        .cart-btn:hover, .admin-btn:hover {
             background: var(--secondary-color);
             transform: translateY(-2px);
             box-shadow: var(--shadow);
         }
 
-        .badge {
+        .admin-btn {
+            background: #28a745;
+        }
+
+        .admin-btn.show {
+            display: block;
+        }
+
+        .admin-btn:hover {
+            background: #218838;
+        }
+
+        .cart-count {
             position: absolute;
-            top: -5px;
-            right: -5px;
+            top: -8px;
+            right: -8px;
             background: var(--accent-color);
             color: white;
             border-radius: 50%;
-            width: 20px;
-            height: 20px;
-            font-size: 0.7rem;
+            width: 22px;
+            height: 22px;
+            font-size: 0.8rem;
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: bold;
         }
 
-        .mobile-menu-btn {
+        .menu-toggle {
             display: none;
             flex-direction: column;
             cursor: pointer;
             gap: 4px;
-            background: none;
-            border: none;
-            padding: 0;
         }
 
-        .mobile-menu-btn span {
+        .menu-toggle span {
             width: 25px;
             height: 3px;
             background: var(--text-dark);
             transition: 0.3s;
             border-radius: 2px;
-        }
-
-        /* Dropdown Menu */
-        .dropdown {
-            position: relative;
-        }
-
-        .dropdown-menu {
-            position: absolute;
-            top: 100%;
-            left: 0;
-            background: var(--white);
-            border-radius: 10px;
-            box-shadow: var(--shadow);
-            padding: 1rem;
-            width: 200px;
-            display: none;
-            flex-direction: column;
-            gap: 0.5rem;
-            z-index: 10;
-        }
-
-        .dropdown:hover .dropdown-menu {
-            display: flex;
-        }
-
-        .dropdown-menu a {
-            color: var(--text-dark);
-            text-decoration: none;
-            padding: 0.5rem 1rem;
-            border-radius: 8px;
-            transition: all 0.3s ease;
-            display: block;
-        }
-
-        .dropdown-menu a:hover {
-            background: rgba(212, 175, 55, 0.1);
-            color: var(--primary-color);
         }
 
         /* Hero Section */
@@ -312,60 +218,9 @@
             opacity: 0.3;
         }
 
-        .hero-slider {
-            position: relative;
-            height: 600px;
-            overflow: hidden;
-        }
-
-        .hero-slide {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            opacity: 0;
-            transition: opacity 1s ease-in-out;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .hero-slide.active {
-            opacity: 1;
-        }
-
-        .hero-bg {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: url('hero-bg.jpg'); /* Replace with your image */
-            background-size: cover;
-            background-position: center;
-            opacity: 0.7;
-        }
-
-        .hero .container {
-            position: relative;
-            z-index: 2;
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 5%;
-        }
-
         .hero-content {
             position: relative;
             z-index: 2;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 2rem;
-        }
-
-        .hero-text {
-            text-align: left;
         }
 
         .hero h1 {
@@ -377,7 +232,7 @@
             line-height: 1.2;
         }
 
-        .gradient-text {
+        .hero .highlight {
             background: var(--gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -389,6 +244,8 @@
             margin-bottom: 2.5rem;
             color: var(--text-light);
             max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
         }
 
         .btn {
@@ -424,141 +281,15 @@
             color: white;
         }
 
-        .hero-stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 1rem;
-        }
-
-        .stat-item {
-            background: var(--white);
-            padding: 1.5rem;
-            border-radius: 15px;
-            box-shadow: var(--shadow);
-            text-align: center;
-        }
-
-        .stat-number {
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--primary-color);
-            margin-bottom: 0.5rem;
-        }
-
-        .stat-label {
-            color: var(--text-light);
-            font-weight: 500;
-        }
-
-        .hero-scroll {
-            position: absolute;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            color: var(--text-light);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.5rem;
-            cursor: pointer;
-        }
-
-        .scroll-indicator {
-            width: 30px;
-            height: 50px;
-            border: 2px solid var(--text-light);
-            border-radius: 20px;
-            position: relative;
-        }
-
-        .scroll-indicator::before {
-            content: '';
-            position: absolute;
-            top: 10px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 6px;
-            height: 6px;
-            background: var(--text-light);
-            border-radius: 50%;
-            animation: scroll 1.5s infinite;
-        }
-
-        @keyframes scroll {
-            0% { top: 10px; }
-            100% { top: 30px; }
-        }
-
-        /* Features Section */
-        .features {
-            padding: 80px 5%;
-            background: var(--bg-light);
-        }
-
-        .features .container {
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-        }
-
-        .feature-card {
-            background: var(--white);
-            padding: 2rem;
-            border-radius: 15px;
-            box-shadow: var(--shadow);
-            text-align: center;
-            transition: transform 0.3s ease;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .feature-icon {
-            font-size: 2.5rem;
-            color: var(--primary-color);
-            margin-bottom: 1rem;
-        }
-
-        .features h3 {
-            margin-bottom: 0.8rem;
-            color: var(--text-dark);
-        }
-
-        .features p {
-            color: var(--text-light);
-        }
-
         /* Products Section */
         .products {
             padding: 100px 5%;
-        }
-
-        .products .container {
             max-width: 1400px;
             margin: 0 auto;
         }
 
-        .section-header {
-            text-align: center;
-            margin-bottom: 3rem;
-        }
-
-        .section-subtitle {
-            font-size: 1.1rem;
-            color: var(--primary-color);
-            margin-bottom: 0.5rem;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
         .section-title {
+            text-align: center;
             font-family: 'Playfair Display', serif;
             font-size: 3rem;
             margin-bottom: 1rem;
@@ -566,28 +297,26 @@
             font-weight: 600;
         }
 
-        .section-description {
+        .section-subtitle {
+            text-align: center;
             font-size: 1.2rem;
             color: var(--text-light);
-            max-width: 700px;
-            margin: 0 auto;
+            margin-bottom: 4rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
         }
 
-        .products-controls {
+        .filters {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 2rem;
-        }
-
-        .filter-tabs {
-            display: flex;
+            justify-content: center;
             gap: 1rem;
+            margin-bottom: 4rem;
             flex-wrap: wrap;
         }
 
-        .filter-tab {
-            background: var(--white);
+        .filter-btn {
+            background: white;
             color: var(--text-dark);
             border: 2px solid #e0e0e0;
             padding: 0.8rem 1.5rem;
@@ -598,59 +327,13 @@
             font-family: inherit;
         }
 
-        .filter-tab.active,
-        .filter-tab:hover {
+        .filter-btn.active,
+        .filter-btn:hover {
             background: var(--primary-color);
             color: white;
             border-color: var(--primary-color);
             transform: translateY(-2px);
             box-shadow: var(--shadow);
-        }
-
-        .products-actions {
-            display: flex;
-            gap: 1rem;
-            align-items: center;
-        }
-
-        .view-toggle {
-            display: flex;
-            gap: 0.5rem;
-        }
-
-        .view-btn {
-            background: none;
-            border: none;
-            cursor: pointer;
-            font-size: 1.1rem;
-            color: var(--text-dark);
-            padding: 0.5rem;
-            border-radius: 50%;
-            transition: all 0.3s ease;
-        }
-
-        .view-btn:hover,
-        .view-btn.active {
-            background: rgba(212, 175, 55, 0.1);
-            color: var(--primary-color);
-        }
-
-        .sort-select {
-            padding: 0.8rem 1.2rem;
-            border: 2px solid #e0e0e0;
-            border-radius: 30px;
-            font-family: inherit;
-            font-size: 1rem;
-            color: var(--text-dark);
-            background: var(--white);
-            cursor: pointer;
-            transition: all 0.3s ease;
-            outline: none;
-        }
-
-        .sort-select:focus {
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
         }
 
         .products-grid {
@@ -869,6 +552,378 @@
             box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3);
         }
 
+        /* Product Detail Modal */
+        .product-detail-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0,0,0,0.8);
+            z-index: 1005;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .product-detail-modal.show {
+            display: flex;
+        }
+
+        .product-detail-content {
+            background: white;
+            border-radius: 20px;
+            width: 95%;
+            max-width: 1200px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .product-detail-header {
+            position: sticky;
+            top: 0;
+            background: white;
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .close-detail {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: color 0.3s ease;
+        }
+
+        .close-detail:hover {
+            color: var(--text-dark);
+        }
+
+        .product-detail-body {
+            padding: 2rem;
+        }
+
+        .product-detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .product-images {
+            position: relative;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .main-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .main-image .placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+        }
+
+        .main-image .placeholder i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .thumbnail-images {
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            padding: 0.5rem 0;
+        }
+
+        .thumbnail {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .thumbnail.active {
+            border-color: var(--primary-color);
+        }
+
+        .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .thumbnail .placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+        }
+
+        .product-details {
+            padding-left: 1rem;
+        }
+
+        .product-detail-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .product-detail-rating {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-detail-price {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .detail-current-price {
+            font-size: 2rem;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .detail-original-price {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            text-decoration: line-through;
+        }
+
+        .detail-discount {
+            background: #e8f5e8;
+            color: #2e7d32;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .product-description {
+            margin-bottom: 2rem;
+        }
+
+        .product-description h4 {
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            font-size: 1.2rem;
+        }
+
+        .product-description p {
+            color: var(--text-light);
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        .product-features {
+            margin-bottom: 2rem;
+        }
+
+        .product-features h4 {
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            font-size: 1.2rem;
+        }
+
+        .features-list {
+            list-style: none;
+        }
+
+        .features-list li {
+            padding: 0.5rem 0;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .features-list li i {
+            color: var(--primary-color);
+            width: 20px;
+        }
+
+        .size-selection {
+            margin-bottom: 2rem;
+        }
+
+        .size-selection h4 {
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            font-size: 1.2rem;
+        }
+
+        .detail-sizes {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .detail-size-btn {
+            width: 50px;
+            height: 50px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .detail-size-btn:hover,
+        .detail-size-btn.selected {
+            border-color: var(--primary-color);
+            background: var(--primary-color);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .product-actions-detail {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .detail-add-cart, .detail-whatsapp {
+            flex: 1;
+            padding: 1.2rem;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .detail-add-cart {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .detail-add-cart:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+        }
+
+        .detail-whatsapp {
+            background: #25d366;
+            color: white;
+        }
+
+        .detail-whatsapp:hover {
+            background: #128c7e;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3);
+        }
+
+        .product-info-tabs {
+            border-top: 1px solid #e0e0e0;
+            padding-top: 2rem;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 1rem 0;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-light);
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+
+        .tab-content-detail {
+            display: none;
+        }
+
+        .tab-content-detail.active {
+            display: block;
+        }
+
+        .care-instructions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .care-item {
+            background: var(--bg-light);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .care-item i {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .care-item h5 {
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .care-item p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
         /* Pagination */
         .pagination {
             display: flex;
@@ -894,334 +949,6 @@
             color: white;
             border-color: var(--primary-color);
             transform: translateY(-2px);
-        }
-
-        /* About Section */
-        .about {
-            padding: 100px 5%;
-        }
-
-        .about .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 5rem;
-            align-items: center;
-        }
-
-        .about-text {
-            text-align: left;
-        }
-
-        .about-text p {
-            font-size: 1.1rem;
-            color: var(--text-light);
-            margin-bottom: 2rem;
-        }
-
-        .about-features {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-            margin-bottom: 2rem;
-        }
-
-        .about-feature {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            color: var(--text-dark);
-        }
-
-        .about-feature i {
-            color: var(--primary-color);
-            font-size: 1.2rem;
-        }
-
-        .about-stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-        }
-
-        /* Newsletter Section */
-        .newsletter {
-            background: var(--bg-light);
-            padding: 80px 5%;
-        }
-
-        .newsletter .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .newsletter-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 2rem;
-            border-radius: 15px;
-            box-shadow: var(--shadow);
-            background: var(--white);
-        }
-
-        .newsletter-text {
-            text-align: left;
-        }
-
-        .newsletter-text h2 {
-            font-size: 2rem;
-            margin-bottom: 1rem;
-            color: var(--text-dark);
-        }
-
-        .newsletter-text p {
-            color: var(--text-light);
-            max-width: 500px;
-        }
-
-        .newsletter-form {
-            display: flex;
-            gap: 1rem;
-        }
-
-        .newsletter-form input {
-            padding: 1.2rem 1.5rem;
-            border: 2px solid #e0e0e0;
-            border-radius: 50px;
-            outline: none;
-            font-size: 1rem;
-            font-family: inherit;
-            width: 300px;
-            transition: all 0.3s ease;
-        }
-
-        .newsletter-form input:focus {
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
-        }
-
-        /* Contact Section */
-        .contact {
-            padding: 100px 5%;
-        }
-
-        .contact .container {
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .contact-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 5rem;
-        }
-
-        .contact-info {
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-        }
-
-        .contact-item {
-            display: flex;
-            gap: 1.5rem;
-            align-items: flex-start;
-        }
-
-        .contact-icon {
-            font-size: 2rem;
-            color: var(--primary-color);
-            width: 50px;
-            text-align: center;
-        }
-
-        .contact-details h4 {
-            margin-bottom: 0.5rem;
-            color: var(--text-dark);
-        }
-
-        .contact-details p {
-            color: var(--text-light);
-        }
-
-        .contact-form {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .form-row {
-            display: flex;
-            gap: 1.5rem;
-        }
-
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            margin-bottom: 0;
-            flex: 1;
-        }
-
-        .form-group label {
-            margin-bottom: 0.5rem;
-            color: var(--text-dark);
-            font-weight: 500;
-        }
-
-        .form-group input,
-        .form-group textarea,
-        .form-group select {
-            padding: 1rem;
-            border: 2px solid #e0e0e0;
-            border-radius: 12px;
-            outline: none;
-            font-size: 1rem;
-            font-family: inherit;
-            transition: all 0.3s ease;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus,
-        .form-group select:focus {
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
-        }
-
-        .form-group textarea {
-            resize: vertical;
-            min-height: 150px;
-        }
-
-        /* Footer */
-        .footer {
-            background: var(--text-dark);
-            color: white;
-            padding: 80px 5% 50px;
-        }
-
-        .footer .container {
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .footer-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 3rem;
-            margin-bottom: 3rem;
-        }
-
-        .footer-section {
-            text-align: left;
-        }
-
-        .footer-logo h3 {
-            color: var(--primary-color);
-            margin-bottom: 1rem;
-            font-size: 1.5rem;
-        }
-
-        .footer-logo p {
-            color: #ccc;
-            font-size: 0.9rem;
-        }
-
-        .footer-section p {
-            color: #ccc;
-            font-size: 0.9rem;
-            line-height: 1.7;
-            margin-bottom: 2rem;
-        }
-
-        .social-links {
-            display: flex;
-            gap: 1rem;
-        }
-
-        .social-links a {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: var(--primary-color);
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-
-        .social-links a:hover {
-            transform: translateY(-3px);
-            box-shadow: var(--shadow);
-        }
-
-        .footer-section h4 {
-            color: var(--primary-color);
-            margin-bottom: 1.5rem;
-            font-size: 1.2rem;
-        }
-
-        .footer-section ul {
-            list-style: none;
-            padding: 0;
-        }
-
-        .footer-section ul li {
-            margin-bottom: 0.8rem;
-        }
-
-        .footer-section ul li a {
-            color: #ccc;
-            text-decoration: none;
-            transition: color 0.3s ease;
-            display: block;
-        }
-
-        .footer-section ul li a:hover {
-            color: var(--primary-color);
-        }
-
-        .contact-info-footer p {
-            color: #ccc;
-            font-size: 0.9rem;
-            margin-bottom: 0.8rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .contact-info-footer i {
-            color: var(--primary-color);
-            width: 20px;
-            text-align: center;
-        }
-
-        .footer-bottom {
-            background: #222;
-            padding: 2rem 5%;
-            color: #ccc;
-        }
-
-        .footer-bottom .container {
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .footer-bottom-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .payment-methods {
-            display: flex;
-            gap: 1rem;
-            font-size: 1.5rem;
         }
 
         /* Cart Sidebar */
@@ -1257,7 +984,7 @@
             font-weight: 600;
         }
 
-        .cart-close {
+        .close-cart {
             background: none;
             border: none;
             font-size: 1.8rem;
@@ -1266,7 +993,7 @@
             transition: color 0.3s ease;
         }
 
-        .cart-close:hover {
+        .close-cart:hover {
             color: var(--text-dark);
         }
 
@@ -1384,12 +1111,6 @@
             color: var(--text-dark);
         }
 
-        .cart-actions {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-        }
-
         .checkout-btn, .whatsapp-checkout {
             width: 100%;
             border: none;
@@ -1417,59 +1138,7 @@
             box-shadow: var(--shadow);
         }
 
-        /* Wishlist Sidebar */
-        .wishlist-sidebar {
-            position: fixed;
-            top: 0;
-            right: -450px;
-            width: 450px;
-            height: 100vh;
-            background: white;
-            box-shadow: -10px 0 30px rgba(0,0,0,0.1);
-            z-index: 1001;
-            transition: right 0.3s ease;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .wishlist-sidebar.open {
-            right: 0;
-        }
-
-        .wishlist-header {
-            padding: 2rem;
-            border-bottom: 1px solid #e0e0e0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: var(--bg-light);
-        }
-
-        .wishlist-header h3 {
-            font-size: 1.5rem;
-            font-weight: 600;
-        }
-
-        .wishlist-close {
-            background: none;
-            border: none;
-            font-size: 1.8rem;
-            cursor: pointer;
-            color: var(--text-light);
-            transition: color 0.3s ease;
-        }
-
-        .wishlist-close:hover {
-            color: var(--text-dark);
-        }
-
-        .wishlist-content {
-            flex: 1;
-            padding: 1.5rem;
-            overflow-y: auto;
-        }
-
-               /* Admin Panel */
+        /* Admin Panel */
         .admin-panel {
             position: fixed;
             top: 0;
@@ -1824,38 +1493,102 @@
             box-shadow: var(--shadow);
         }
 
-        /* Website Customization */
-        .color-picker {
+        /* WhatsApp Float Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25d366;
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
             display: flex;
             align-items: center;
-            gap: 1rem;
-            margin-bottom: 1rem;
-        }
-
-        .color-preview {
-            width: 40px;
-            height: 40px;
-            border-radius: 8px;
-            border: 2px solid #e0e0e0;
-        }
-
-        .image-upload {
-            border: 2px dashed #e0e0e0;
-            border-radius: 12px;
-            padding: 2rem;
-            text-align: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3);
+            z-index: 999;
             cursor: pointer;
+            animation: pulse 2s infinite;
             transition: all 0.3s ease;
         }
 
-        .image-upload:hover {
-            border-color: var(--primary-color);
-            background: rgba(212, 175, 55, 0.05);
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 35px rgba(37, 211, 102, 0.4);
         }
 
-        .image-upload.dragover {
-            border-color: var(--primary-color);
-            background: rgba(212, 175, 55, 0.1);
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Overlay */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+            display: none;
+            backdrop-filter: blur(3px);
+        }
+
+        .overlay.show {
+            display: block;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 30px;
+            background: #28a745;
+            color: white;
+            padding: 1.2rem 2rem;
+            border-radius: 12px;
+            z-index: 1003;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            box-shadow: var(--shadow);
+            max-width: 350px;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.error {
+            background: #dc3545;
+        }
+
+        .notification.warning {
+            background: #ffc107;
+            color: var(--text-dark);
+        }
+
+        .notification.info {
+            background: #17a2b8;
+        }
+
+        /* Loading */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
 
         /* Mobile Responsive */
@@ -2052,29 +1785,29 @@
     </style>
 </head>
 <body>
-    <!-- Loading Screen -->
+     Loading Screen 
     <div class="loading-screen" id="loadingScreen">
         <div class="loading-content">
-            <div class="loading-logo">NOOR AURA</div>
+            <div class="loading-logo">AURA FASHION</div>
             <div class="loading-spinner"></div>
             <div class="loading-text">Loading your fashion experience...</div>
         </div>
     </div>
 
-    <!-- Header -->
+     Header 
     <header class="header" id="header">
         <div class="header-top">
             <div class="container">
                 <div class="header-top-content">
                     <div class="header-info">
-                        <span><i class="fas fa-phone"></i> +91 8780813692</span>
-                        <span><i class="fas fa-envelope"></i> hello@nooraura.com</span>
+                        <span><i class="fas fa-phone"></i> <span id="headerPhone">+91 8780813692</span></span>
+                        <span><i class="fas fa-envelope"></i> <span id="headerEmail">hello@aurafashion.com</span></span>
                     </div>
                     <div class="header-social">
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        
-                      
-                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" id="socialInstagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" id="socialFacebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" id="socialPinterest"><i class="fab fa-pinterest"></i></a>
+                        <a href="#" id="socialWhatsapp"><i class="fab fa-whatsapp"></i></a>
                     </div>
                 </div>
             </div>
@@ -2084,8 +1817,8 @@
             <div class="container">
                 <div class="nav-content">
                     <div class="logo">
-                        <h1>NOOR AURA</h1>
-                        <span>Premium Fashion</span>
+                        <h1 id="siteName">AURA FASHION</h1>
+                        <span id="siteTagline">Premium Collection</span>
                     </div>
                     
                     <ul class="nav-menu" id="navMenu">
@@ -2120,11 +1853,16 @@
                             <span class="badge" id="cartCount">0</span>
                         </button>
                         
+                        <button class="action-btn" onclick="toggleUserMenu()" title="Account">
+                            <i class="fas fa-user"></i>
+                        </button>
+                        
                         <button class="action-btn admin-btn" onclick="openAdmin()" title="Admin Panel">
                             <i class="fas fa-cog"></i>
                         </button>
                         
                         <button class="mobile-menu-btn" id="mobileMenuBtn">
+                            <span></span>
                             <span></span>
                             <span></span>
                             <span></span>
@@ -2135,7 +1873,7 @@
         </nav>
     </header>
 
-    <!-- Hero Section -->
+     Hero Section 
     <section class="hero" id="home">
         <div class="hero-slider">
             <div class="hero-slide active">
@@ -2143,10 +1881,9 @@
                 <div class="container">
                     <div class="hero-content">
                         <div class="hero-text">
-                            <span class="hero-subtitle">New Collection 
-                            </span>
+                            <span class="hero-subtitle">New Collection 2024</span>
                             <h1 class="hero-title">Discover Your <span class="gradient-text">Elegance</span></h1>
-                            <p class="hero-description">Premium handcrafted fashion pieces that blend traditional artistry with contemporary design. Each piece tells a story of elegance and sophistication.</p>
+                            <p class="hero-description">Premium handcrafted kurta sets that blend traditional artistry with contemporary fashion. Each piece tells a story of elegance and sophistication.</p>
                             <div class="hero-buttons">
                                 <button class="btn btn-primary" onclick="scrollToProducts()">
                                     <span>Shop Now</span>
@@ -2155,6 +1892,19 @@
                                 <button class="btn btn-outline">
                                     <span>View Collection</span>
                                 </button>
+                            </div>
+                        </div>
+                        <div class="hero-stats">
+                            <div class="stat-item">
+                       
+                                
+                            <div class="stat-item">
+                                <span class="stat-number">300+</span>
+                                <span class="stat-label">Premium Designs</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">4.5★</span>
+                                <span class="stat-label">Customer Rating</span>
                             </div>
                         </div>
                     </div>
@@ -2168,7 +1918,7 @@
         </div>
     </section>
 
-    <!-- Features Section -->
+     Features Section 
     <section class="features">
         <div class="container">
             <div class="features-grid">
@@ -2176,15 +1926,16 @@
                     <div class="feature-icon">
                         <i class="fas fa-shipping-fast"></i>
                     </div>
-                    <h3>Free Shipping</h3>
-                    <p>Free delivery on orders above ₹1999</p>
+                    <h3>free Shipping</h3>
+                    <p>free
+                delivery on orders above ₹1999</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">
                         <i class="fas fa-undo"></i>
                     </div>
-                    <h3>Easy Replace</h3>
-                    <p>2-day  replace policy</p>
+                    <h3>replies policy</h3>
+                    <p>2-day  replies policy</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">
@@ -2204,18 +1955,18 @@
         </div>
     </section>
 
-    <!-- Products Section -->
+     Products Section 
     <section class="products" id="products">
         <div class="container">
             <div class="section-header">
-                <span class="section-subtitle">Our Collection</span>
-                <h2 class="section-title">Premium Fashion Collection</h2>
-                <p class="section-description">Discover our carefully curated selection of elegant fashion pieces, each crafted with love and attention to detail</p>
+                <span class="section-subtitle">Our Latest Collection</span>
+                <h2 class="section-title">New Premium Kurta Sets</h2>
+                <p class="section-description">Discover our carefully curated selection of brand new elegant kurta sets, each piece crafted with love and attention to detail</p>
             </div>
             
             <div class="products-controls">
                 <div class="filter-tabs">
-                    <button class="filter-tab active" onclick="filterProducts('all')">All Products</button>
+                    <button class="filter-tab active" onclick="filterProducts('all')">All New Products</button>
                     <button class="filter-tab" onclick="filterProducts('festive')">Festive</button>
                     <button class="filter-tab" onclick="filterProducts('casual')">Casual</button>
                     <button class="filter-tab" onclick="filterProducts('party')">Party</button>
@@ -2245,28 +1996,32 @@
             </div>
             
             <div class="products-grid" id="productsGrid">
-                <!-- Products will be loaded here -->
+                 Products will be loaded here 
             </div>
             
             <div class="pagination" id="pagination">
-                <!-- Pagination will be loaded here -->
+                 Pagination will be loaded here 
             </div>
         </div>
     </section>
 
-    <!-- About Section -->
+     About Section 
     <section class="about" id="about">
         <div class="container">
             <div class="about-content">
                 <div class="about-text">
                     <span class="section-subtitle">About Us</span>
-                    <h2 class="section-title">NOOR AURA Story</h2>
-                    <p>NOOR AURA represents the perfect fusion of traditional craftsmanship and contemporary fashion. Our carefully curated collection celebrates the timeless elegance of premium fashion wear.</p>
+                    <h2 class="section-title" id="aboutTitle">AURA FASHION Story</h2>
+                    <p id="aboutDescription">AURA FASHION represents the perfect fusion of traditional Indian craftsmanship and contemporary fashion. Our carefully curated collection of kurta sets celebrates the timeless elegance of Indian ethnic wear.</p>
                     
                     <div class="about-features">
-                        <div class="about-feature">
+                        div class="about-feature">
                             <i class="fas fa-check-circle"></i>
                             <span>Handcrafted Excellence</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span> Quality Best</span>
                         </div>
                         <div class="about-feature">
                             <i class="fas fa-check-circle"></i>
@@ -2280,11 +2035,28 @@
                     
                     <button class="btn btn-primary">Learn More</button>
                 </div>
+                
+                <div class="about-stats">
+                    <div class="stat-card">
+                        <div class="stat-number" data-count="500">0</div>
+                        <div class="stat-label">Happy Customers</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" data-count="400">0</div>
+                        <div class="stat-label">Unique Designs</div>
+                    </div>
+                   
+
+                
+                        
+                        <div 
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Newsletter Section -->
+     Newsletter Section 
     <section class="newsletter">
         <div class="container">
             <div class="newsletter-content">
@@ -2300,7 +2072,7 @@
         </div>
     </section>
 
-    <!-- Contact Section -->
+     Contact Section 
     <section class="contact" id="contact">
         <div class="container">
             <div class="section-header">
@@ -2313,11 +2085,21 @@
                 <div class="contact-info">
                     <div class="contact-item">
                         <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Visit Our Store</h4>
+                            <p id="contactAddress">online</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
                             <i class="fas fa-phone"></i>
                         </div>
                         <div class="contact-details">
                             <h4>Call Us</h4>
-                            <p>+91 8780813692</p>
+                            <p id="contactPhone">+91 8780813692</p>
                         </div>
                     </div>
                     
@@ -2327,7 +2109,7 @@
                         </div>
                         <div class="contact-details">
                             <h4>Email Us</h4>
-                            <p>hello@nooraura.com</p>
+                            <p id="contactEmail">sefudinkadu@gmail.com</p>
                         </div>
                     </div>
                     
@@ -2336,8 +2118,9 @@
                             <i class="fas fa-clock"></i>
                         </div>
                         <div class="contact-details">
-                            <h4>Store Hours</h4>
-                            <p>Mon-Sat: 10AM-8PM<br>Sunday: 11AM-6PM</p>
+                            <h4>on Hours</h4>
+                            <p>Mon-Sat: 10AM-8PM<br>
+Sunday: 11AM-6PM</p>
                         </div>
                     </div>
                 </div>
@@ -2372,22 +2155,22 @@
         </div>
     </section>
 
-    <!-- Footer -->
+     Footer 
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
                 <div class="footer-section">
                     <div class="footer-logo">
-                        <h3>NOOR AURA</h3>
-                        <p>Premium Fashion</p>
+                        <h3 id="footerName">AURA FASHION</h3>
+                        <p id="footerTagline">Premium Collection</p>
                     </div>
-                    <p>Premium Fashion Collection celebrating traditional craftsmanship with contemporary elegance. Each piece tells a story of beauty and sophistication.</p>
+                    <p id="footerDescription">Premium Kurta Collection celebrating traditional Indian fashion with contemporary elegance. Each piece tells a story of craftsmanship and beauty.</p>
                     <div class="social-links">
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        
-                        
-                        <a href="#"><i class="fab fa-whatsapp"></i></a>
-                        
+                        <a href="#" id="footerInstagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" id="footerFacebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" id="footerPinterest"><i class="fab fa-pinterest"></i></a>
+                        <a href="#" id="footerWhatsapp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" id="footerTwitter"><i class="fab fa-twitter"></i></a>
                     </div>
                 </div>
                 
@@ -2417,7 +2200,7 @@
                     <h4>Customer Care</h4>
                     <ul>
                         <li><a href="#">Shipping Info</a></li>
-                        <li><a href="#">Replace Policy</a></li>
+                        <li><a href="#">Return Policy</a></li>
                         <li><a href="#">Size Guide</a></li>
                         <li><a href="#">FAQ</a></li>
                         <li><a href="#">Track Order</a></li>
@@ -2427,8 +2210,9 @@
                 <div class="footer-section">
                     <h4>Contact Info</h4>
                     <div class="contact-info-footer">
-                        <p><i class="fas fa-phone"></i> +91 8780813692</p>
-                        <p><i class="fas fa-envelope"></i> sefudinkadu@gmail.com</p>
+                        <p><i class="fas fa-map-marker-alt"></i> <span id="footerAddress"></span></p>
+                        <p><i class="fas fa-phone"></i> <span id="footerPhone">+91 8780813692</span></p>
+                        <p><i class="fas fa-envelope"></i> <span id="footerEmail">sefudinkadu@gmail.com</span></p>
                         <p><i class="fas fa-clock"></i> Mon-Sat: 10AM-8PM</p>
                     </div>
                 </div>
@@ -2436,7 +2220,7 @@
             
             <div class="footer-bottom">
                 <div class="footer-bottom-content">
-                    <p>&copy; 2024 NOOR AURA. All rights reserved. | Designed with ❤️ for fashion lovers</p>
+                    <p>&copy; 2025 <span id="copyrightName">AURA FASHION</span>. All rights reserved. | Designed with ❤️ for fashion lovers</p>
                     <div class="payment-methods">
                         <i class="fab fa-cc-visa"></i>
                         <i class="fab fa-cc-mastercard"></i>
@@ -2448,7 +2232,7 @@
         </div>
     </footer>
 
-    <!-- Product Detail Modal -->
+     Product Detail Modal 
     <div class="modal" id="productModal">
         <div class="modal-overlay" onclick="closeProductModal()"></div>
         <div class="modal-content">
@@ -2456,12 +2240,12 @@
                 <i class="fas fa-times"></i>
             </button>
             <div class="product-detail" id="productDetail">
-                <!-- Product details will be loaded here -->
+                 Product details will be loaded here 
             </div>
         </div>
     </div>
 
-    <!-- Cart Sidebar -->
+     Cart Sidebar 
     <div class="cart-sidebar" id="cartSidebar">
         <div class="cart-header">
             <h3><i class="fas fa-shopping-bag"></i> Shopping Cart</h3>
@@ -2470,7 +2254,7 @@
             </button>
         </div>
         <div class="cart-content" id="cartContent">
-            <!-- Cart items will be loaded here -->
+             Cart items will be loaded here 
         </div>
         <div class="cart-footer">
             <div class="cart-total">
@@ -2486,7 +2270,7 @@
         </div>
     </div>
 
-    <!-- Wishlist Sidebar -->
+     Wishlist Sidebar 
     <div class="wishlist-sidebar" id="wishlistSidebar">
         <div class="wishlist-header">
             <h3><i class="fas fa-heart"></i> Wishlist</h3>
@@ -2495,11 +2279,11 @@
             </button>
         </div>
         <div class="wishlist-content" id="wishlistContent">
-            <!-- Wishlist items will be loaded here -->
+             Wishlist items will be loaded here 
         </div>
     </div>
 
-    <!-- Admin Panel -->
+     Admin Panel 
     <div class="modal" id="adminModal">
         <div class="modal-overlay" onclick="closeAdmin()"></div>
         <div class="modal-content admin-modal">
@@ -2532,26 +2316,26 @@
                 </div>
                 
                 <div class="admin-content" id="adminContent">
-                    <!-- Admin content will be loaded here -->
+                     Admin content will be loaded here 
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- WhatsApp Float Button -->
+     WhatsApp Float Button 
     <div class="whatsapp-float" onclick="openWhatsApp()">
         <i class="fab fa-whatsapp"></i>
     </div>
 
-    <!-- Back to Top Button -->
+     Back to Top Button 
     <button class="back-to-top" id="backToTop" onclick="scrollToTop()">
         <i class="fas fa-arrow-up"></i>
     </button>
 
-    <!-- Notification Container -->
+     Notification Container 
     <div class="notification-container" id="notificationContainer"></div>
 
-    <!-- Overlay -->
+     Overlay 
     <div class="overlay" id="overlay"></div>
 
     <script src="script.js"></script>

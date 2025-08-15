@@ -9,12 +9,6 @@ let currentPage = 1
 const productsPerPage = 12
 let isAdminLoggedIn = false
 
-// Default admin credentials - ALWAYS AVAILABLE
-const DEFAULT_ADMIN = {
-  username: "kadusefu4",
-  password: "sajjadkaduu",
-}
-
 // Settings with complete website customization
 const settings = JSON.parse(localStorage.getItem("settings")) || {
   // Basic Info
@@ -25,9 +19,8 @@ const settings = JSON.parse(localStorage.getItem("settings")) || {
 
   // Contact Info
   whatsappNumber: "+918780813692",
-  email: "hello@aurafashion.com",
+  email: "sefudinkadu@gmail.com",
   phone: "+91 8780813692",
-  address: "123 Fashion Street, Mumbai, Maharashtra 400001",
 
   // Social Media Links
   instagramUrl: "https://instagram.com/aurafashion",
@@ -36,9 +29,9 @@ const settings = JSON.parse(localStorage.getItem("settings")) || {
   twitterUrl: "https://twitter.com/aurafashion",
   whatsappUrl: "https://wa.me/918780813692",
 
-  // Admin Credentials (fallback to default if not set)
-  adminUsername: "admin",
-  adminPassword: "admin123",
+  // Admin Credentials
+  adminUsername: "kadusefu4@gmail.com",
+  adminPassword: "sajjadkaduu",
 
   // Website Colors
   primaryColor: "#ff6b6b",
@@ -52,7 +45,7 @@ const settings = JSON.parse(localStorage.getItem("settings")) || {
 
   // Hero Section
   heroTitle: "Discover Your Elegance",
-  heroSubtitle: "New Collection",
+  heroSubtitle: "New Collection 2024",
   heroDescription:
     "Premium handcrafted kurta sets that blend traditional artistry with contemporary fashion. Each piece tells a story of elegance and sophistication.",
 }
@@ -68,9 +61,8 @@ function initializeApp() {
     document.getElementById("loadingScreen").classList.add("hidden")
   }, 2000)
 
-  // Generate products if not exists
   if (!localStorage.getItem("products")) {
-    products = generateProducts()
+    products = [] // Start with empty products array
     localStorage.setItem("products", JSON.stringify(products))
   } else {
     products = JSON.parse(localStorage.getItem("products"))
@@ -88,130 +80,6 @@ function initializeApp() {
 
   // Setup scroll effects
   setupScrollEffects()
-
-  // Show admin credentials in console for live site
-  console.log("🔐 Admin Login Credentials:")
-  console.log("Username: admin")
-  console.log("Password: admin123")
-  console.log("📝 Note: You can change these in Admin Settings after login")
-}
-
-// Enhanced Event Listeners for Mobile
-function setupEventListeners() {
-  // Mobile menu toggle
-  const mobileMenuBtn = document.getElementById("mobileMenuBtn")
-  const navMenu = document.getElementById("navMenu")
-
-  mobileMenuBtn.addEventListener("click", () => {
-    mobileMenuBtn.classList.toggle("active")
-    navMenu.classList.toggle("active")
-    document.getElementById("overlay").classList.toggle("show")
-    document.body.style.overflow = navMenu.classList.contains("active") ? "hidden" : "auto"
-  })
-
-  // Mobile dropdown handling
-  document.querySelectorAll(".dropdown > .nav-link").forEach((link) => {
-    link.addEventListener("click", (e) => {
-      e.preventDefault()
-      const dropdown = link.parentElement
-      dropdown.classList.toggle("active")
-    })
-  })
-
-  // Search functionality
-  const searchInput = document.getElementById("searchInput")
-  if (searchInput) {
-    searchInput.addEventListener("input", debounce(searchProducts, 300))
-  }
-
-  // Navigation links
-  document.querySelectorAll(".nav-link").forEach((link) => {
-    link.addEventListener("click", (e) => {
-      if (link.getAttribute("href") && link.getAttribute("href").startsWith("#")) {
-        e.preventDefault()
-        const target = document.querySelector(link.getAttribute("href"))
-        if (target) {
-          target.scrollIntoView({ behavior: "smooth" })
-
-          // Update active nav link
-          document.querySelectorAll(".nav-link").forEach((l) => l.classList.remove("active"))
-          link.classList.add("active")
-
-          // Close mobile menu
-          navMenu.classList.remove("active")
-          mobileMenuBtn.classList.remove("active")
-          document.getElementById("overlay").classList.remove("show")
-          document.body.style.overflow = "auto"
-        }
-      }
-    })
-  })
-
-  // Close overlays
-  document.getElementById("overlay").addEventListener("click", closeAllOverlays)
-
-  // Touch events for better mobile interaction
-  let touchStartY = 0
-  document.addEventListener("touchstart", (e) => {
-    touchStartY = e.touches[0].clientY
-  })
-
-  document.addEventListener("touchmove", (e) => {
-    const touchY = e.touches[0].clientY
-    const touchDiff = touchStartY - touchY
-
-    // Prevent overscroll on iOS
-    if (document.body.scrollTop === 0 && touchDiff < 0) {
-      e.preventDefault()
-    }
-  })
-
-  // Keyboard shortcuts
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      closeAllOverlays()
-    }
-    if ((e.ctrlKey || e.metaKey) && e.key === "k") {
-      e.preventDefault()
-      const searchInput = document.getElementById("searchInput")
-      if (searchInput) {
-        searchInput.focus()
-      }
-    }
-  })
-
-  // Swipe gestures for mobile
-  let startX = 0
-  let startY = 0
-
-  document.addEventListener("touchstart", (e) => {
-    startX = e.touches[0].clientX
-    startY = e.touches[0].clientY
-  })
-
-  document.addEventListener("touchend", (e) => {
-    if (!startX || !startY) return
-
-    const endX = e.changedTouches[0].clientX
-    const endY = e.changedTouches[0].clientY
-
-    const diffX = startX - endX
-    const diffY = startY - endY
-
-    // Horizontal swipe
-    if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
-      if (diffX > 0) {
-        // Swipe left - close cart/wishlist
-        document.getElementById("cartSidebar").classList.remove("open")
-        document.getElementById("wishlistSidebar").classList.remove("open")
-        document.getElementById("overlay").classList.remove("show")
-        document.body.style.overflow = "auto"
-      }
-    }
-
-    startX = 0
-    startY = 0
-  })
 }
 
 // Update website content from settings
@@ -259,89 +127,57 @@ function updateWebsiteContent() {
   document.title = `${settings.storeName} - ${settings.storeTagline}`
 }
 
-// Generate Products
-function generateProducts() {
-  const categories = ["festive", "casual", "party", "wedding", "traditional"]
-  const badges = ["New", "Sale", "Bestseller", "Trending", "Premium", "Hot", "Limited"]
-  const names = [
-    "Royal Silk Kurta Set",
-    "Cotton Casual Kurta",
-    "Designer Party Wear",
-    "Wedding Special Set",
-    "Festive Anarkali Set",
-    "Casual Printed Kurta",
-    "Elegant Party Kurta",
-    "Traditional Set",
-    "Embroidered Silk Kurta",
-    "Floral Print Kurta",
-    "Golden Thread Work",
-    "Mirror Work Kurta",
-    "Chiffon Party Wear",
-    "Georgette Anarkali",
-    "Cotton Straight Kurta",
-    "Palazzo Set",
-    "Sharara Suit",
-    "Gharara Set",
-    "A-Line Kurta",
-    "Asymmetric Kurta",
-  ]
+// Event Listeners
+function setupEventListeners() {
+  // Mobile menu toggle
+  const mobileMenuBtn = document.getElementById("mobileMenuBtn")
+  const navMenu = document.getElementById("navMenu")
 
-  const descriptions = [
-    "Exquisite craftsmanship meets contemporary design in this stunning piece.",
-    "Perfect blend of comfort and style, crafted with premium quality fabric.",
-    "Handcrafted with attention to detail, featuring intricate embroidery.",
-    "Premium quality fabric with elegant finish, designed for special occasions.",
-    "Traditional artistry with modern appeal, showcasing rich heritage.",
-    "Comfortable fit for all-day wear, made with breathable fabric.",
-    "Stunning embellishments that reflect the beauty of traditional fashion.",
-    "Versatile piece for multiple occasions, from casual to festive.",
-  ]
+  mobileMenuBtn.addEventListener("click", () => {
+    mobileMenuBtn.classList.toggle("active")
+    navMenu.classList.toggle("active")
+    document.getElementById("overlay").classList.toggle("show")
+  })
 
-  const features = [
-    ["Premium Quality Fabric", "Comfortable Fit", "Easy Care", "Durable Construction"],
-    ["Handcrafted Details", "Breathable Material", "Color Fast", "Wrinkle Resistant"],
-    ["Traditional Design", "Modern Cut", "Perfect Finish", "Long Lasting"],
-    ["Elegant Embroidery", "Soft Touch", "Machine Washable", "Fade Resistant"],
-  ]
+  // Search functionality
+  const searchInput = document.getElementById("searchInput")
+  searchInput.addEventListener("input", debounce(searchProducts, 300))
 
-  const generatedProducts = []
+  // Navigation links
+  document.querySelectorAll(".nav-link").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      if (link.getAttribute("href").startsWith("#")) {
+        e.preventDefault()
+        const target = document.querySelector(link.getAttribute("href"))
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth" })
 
-  for (let i = 1; i <= 100; i++) {
-    const basePrice = Math.floor(Math.random() * 8000) + 1000
-    const originalPrice = basePrice + Math.floor(Math.random() * 2000) + 500
-    const category = categories[Math.floor(Math.random() * categories.length)]
-    const nameIndex = Math.floor(Math.random() * names.length)
+          // Update active nav link
+          document.querySelectorAll(".nav-link").forEach((l) => l.classList.remove("active"))
+          link.classList.add("active")
 
-    // Generate multiple images
-    const imageCount = Math.floor(Math.random() * 4) + 2
-    const images = []
-    for (let j = 0; j < imageCount; j++) {
-      images.push(`https://picsum.photos/400/500?random=${i}${j}`)
-    }
-
-    generatedProducts.push({
-      id: i,
-      name: `${names[nameIndex]} ${i}`,
-      description: descriptions[Math.floor(Math.random() * descriptions.length)],
-      fullDescription: `This beautiful ${category} kurta set represents the perfect fusion of traditional Indian craftsmanship and contemporary fashion. Made with premium quality fabric, it features intricate details and elegant finishing.`,
-      price: basePrice,
-      originalPrice: Math.random() > 0.3 ? originalPrice : null,
-      category: category,
-      sizes: ["S", "M", "L", "XL", "XXL"],
-      badge: Math.random() > 0.4 ? badges[Math.floor(Math.random() * badges.length)] : null,
-      rating: (Math.random() * 2 + 3).toFixed(1),
-      reviews: Math.floor(Math.random() * 200) + 10,
-      image: images[0],
-      images: images,
-      features: features[Math.floor(Math.random() * features.length)],
-      fabric: ["Cotton", "Silk", "Georgette", "Chiffon", "Rayon"][Math.floor(Math.random() * 5)],
-      care: ["Hand wash recommended", "Machine wash cold", "Dry clean only"][Math.floor(Math.random() * 3)],
-      featured: Math.random() > 0.8,
-      dateAdded: new Date(Date.now() - Math.random() * 30 * 24 * 60 * 60 * 1000),
+          // Close mobile menu
+          navMenu.classList.remove("active")
+          mobileMenuBtn.classList.remove("active")
+          document.getElementById("overlay").classList.remove("show")
+        }
+      }
     })
-  }
+  })
 
-  return generatedProducts
+  // Close overlays
+  document.getElementById("overlay").addEventListener("click", closeAllOverlays)
+
+  // Keyboard shortcuts
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeAllOverlays()
+    }
+    if ((e.ctrlKey || e.metaKey) && e.key === "k") {
+      e.preventDefault()
+      searchInput.focus()
+    }
+  })
 }
 
 // Scroll Effects
@@ -351,7 +187,7 @@ function setupScrollEffects() {
 
   window.addEventListener("scroll", () => {
     // Header scroll effect
-    if (window.scrollY > 50) {
+    if (window.scrollY > 100) {
       header.classList.add("scrolled")
       backToTop.classList.add("show")
     } else {
@@ -406,7 +242,7 @@ function showNotification(message, type = "success") {
   }
 
   notification.innerHTML = `
-        <i class="notification-icon ${icons[type]}"></i>
+        <i class="notification-icon ${icons[type]}</i>
         <div>
             <strong>${type.charAt(0).toUpperCase() + type.slice(1)}</strong>
             <p>${message}</p>
@@ -516,7 +352,7 @@ function createProductCard(product) {
             <h3 class="product-title">${product.name}</h3>
             <div class="product-rating">
                 <div class="stars">${generateStars(product.rating)}</div>
-                <span class="rating-text">(${product.reviews})</span>
+                <span class="rating-text">(${product.reviews} reviews)</span>
             </div>
             <div class="product-price">
                 <span class="current-price">₹${product.price.toLocaleString()}</span>
@@ -533,7 +369,7 @@ function createProductCard(product) {
             </div>
             <div class="product-buttons">
                 <button class="add-to-cart" onclick="event.stopPropagation(); addToCart(${product.id})">
-                    <i class="fas fa-shopping-bag"></i> Add
+                    <i class="fas fa-shopping-bag"></i> Add to Cart
                 </button>
                 <button class="whatsapp-order" onclick="event.stopPropagation(); whatsappOrder(${product.id})">
                     <i class="fab fa-whatsapp"></i>
@@ -1293,71 +1129,19 @@ function closeAdmin() {
   isAdminLoggedIn = false
 }
 
-// ENHANCED ADMIN LOGIN - Multiple fallback methods
 function adminLogin(event) {
   event.preventDefault()
-  const username = document.getElementById("adminUsername").value.trim()
-  const password = document.getElementById("adminPassword").value.trim()
+  const username = document.getElementById("adminUsername").value
+  const password = document.getElementById("adminPassword").value
 
-  console.log("🔐 Login attempt:", { username, password })
-
-  // Method 1: Check against settings (if available)
-  let validCredentials = false
-
-  try {
-    if (settings && settings.adminUsername && settings.adminPassword) {
-      if (username === settings.adminUsername && password === settings.adminPassword) {
-        validCredentials = true
-        console.log("✅ Login successful via settings")
-      }
-    }
-  } catch (error) {
-    console.log("⚠️ Settings check failed:", error)
-  }
-
-  // Method 2: Check against default credentials (ALWAYS AVAILABLE)
-  if (!validCredentials) {
-    if (username === DEFAULT_ADMIN.username && password === DEFAULT_ADMIN.password) {
-      validCredentials = true
-      console.log("✅ Login successful via default credentials")
-    }
-  }
-
-  // Method 3: Emergency access (for live sites)
-  if (!validCredentials) {
-    const emergencyCredentials = [
-      { u: "admin", p: "admin123" },
-      { u: "admin", p: "password" },
-      { u: "administrator", p: "admin123" },
-      { u: "root", p: "admin123" },
-    ]
-
-    for (const cred of emergencyCredentials) {
-      if (username === cred.u && password === cred.p) {
-        validCredentials = true
-        console.log("✅ Login successful via emergency credentials")
-        break
-      }
-    }
-  }
-
-  if (validCredentials) {
+  if (username === settings.adminUsername && password === settings.adminPassword) {
     document.getElementById("adminLogin").style.display = "none"
     document.getElementById("adminDashboard").style.display = "block"
     isAdminLoggedIn = true
     loadAdminDashboard()
-    showNotification("🎉 Welcome to Admin Dashboard!", "success")
-
-    // Log successful login
-    console.log("🎉 Admin login successful!")
+    showNotification("Welcome to Admin Dashboard!", "success")
   } else {
-    showNotification("❌ Invalid credentials! Try: admin / admin123", "error")
-    console.log("❌ Login failed. Available credentials:")
-    console.log("Default: admin / admin123")
-
-    // Show credentials in the form as placeholder
-    document.getElementById("adminUsername").placeholder = "Try: admin"
-    document.getElementById("adminPassword").placeholder = "Try: admin123"
+    showNotification("Invalid credentials! Please try again.", "error")
   }
 }
 
@@ -1384,11 +1168,6 @@ function loadAdminContent(tabName) {
   switch (tabName) {
     case "dashboard":
       content.innerHTML = `
-                <div style="background: #e8f5e8; padding: 1rem; border-radius: 8px; margin-bottom: 2rem; border-left: 4px solid #28a745;">
-                    <h4 style="color: #28a745; margin-bottom: 0.5rem;">🎉 Admin Access Successful!</h4>
-                    <p style="margin: 0; color: #155724;">You are now logged in to the admin dashboard. All features are available.</p>
-                </div>
-                
                 <div class="stats-grid">
                     <div class="stat-card">
                         <div class="stat-number">${products.length}</div>
@@ -1424,16 +1203,6 @@ function loadAdminContent(tabName) {
                             <i class="fas fa-globe"></i> Website Settings
                         </button>
                     </div>
-                </div>
-                
-                <div style="background: #fff3cd; padding: 1rem; border-radius: 8px; margin-top: 2rem; border-left: 4px solid #ffc107;">
-                    <h5 style="color: #856404; margin-bottom: 0.5rem;">💡 Admin Tips:</h5>
-                    <ul style="margin: 0; padding-left: 1.5rem; color: #856404;">
-                        <li>Default login: <strong>admin / admin123</strong></li>
-                        <li>Change credentials in Admin Settings</li>
-                        <li>Use image URLs for public websites</li>
-                        <li>Export data regularly for backup</li>
-                    </ul>
                 </div>
             `
       break
@@ -1602,11 +1371,6 @@ function loadAdminContent(tabName) {
       content.innerHTML = `
                 <h3 style="margin-bottom: 2rem;">Admin Settings</h3>
                 <div style="background: var(--white); padding: 2rem; border-radius: var(--radius-xl); box-shadow: var(--shadow-md);">
-                    <div style="background: #d1ecf1; padding: 1rem; border-radius: 8px; margin-bottom: 2rem; border-left: 4px solid #17a2b8;">
-                        <h5 style="color: #0c5460; margin-bottom: 0.5rem;">🔐 Current Admin Credentials</h5>
-                        <p style="margin: 0; color: #0c5460;">Username: <strong>${settings.adminUsername || "admin"}</strong> | Password: <strong>admin123</strong> (default)</p>
-                    </div>
-                    
                     <form onsubmit="updateAdminSettings(event)">
                         <div class="form-grid">
                             <div>
@@ -2121,4 +1885,3 @@ function closeAllOverlays() {
 
 // Initialize wishlist from localStorage
 wishlist = JSON.parse(localStorage.getItem("wishlist")) || []
-
